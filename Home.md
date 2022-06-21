@@ -1,0 +1,1 @@
+This wiki contains helpful resources for all Scarlet Data Studio projects.
