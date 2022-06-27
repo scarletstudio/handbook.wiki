@@ -1,10 +1,8 @@
-# React Tips
-
-## Tutorial
+# Tutorial
 
 For a formal introduction to React, read [the official tutorial](https://reactjs.org/tutorial/tutorial.html) in the React documentation.
 
-## Terminology
+# Terminology
 
 - **React:** a popular framework for frontend development.
 - **JSX:** a special kind of JavaScript for writing HTML/CSS/JS components.
@@ -12,9 +10,9 @@ For a formal introduction to React, read [the official tutorial](https://reactjs
 - **Props:** attributes needed to render a React component.
 - **State:** representation of information in a React component, the component re-renders when state changes.
 
-## Examples
+# Examples
 
-### JSX
+## JSX Syntax
 
 Use JSX to define elements.
 
@@ -48,7 +46,7 @@ const el = (
 )
 ```
 
-### Functional Component
+## Functional Components
 
 A React component can be defined as a function that returns JSX.
 
@@ -66,7 +64,7 @@ Props can be passed to a component like so:
 <MyComponent name="Andrea" />
 ```
 
-### List of Components
+## List of Components
 
 You can loop over a list of values and render one element for each of them.
 
@@ -81,4 +79,23 @@ return (
   )}
   </ul>
 )
+```
+
+## State
+
+State allows you to keep track of information inside a component and then re-render the component when the state is updated. A component "reacts" to state changes.
+
+```jsx
+import { useState } from 'react'
+
+function Counter() {
+  const [ count, setCount ] = useState(0)
+  return (
+    <>
+      <p>Current Count: {count}</p>
+      <button onClick={() => setCount(prev => prev + 1)}>Increase</button>
+      <button onClick={() => setCount(prev => prev - 1)}>Decrease</button>
+    </>
+  )
+}
 ```
