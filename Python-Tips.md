@@ -30,6 +30,37 @@ def generate_integers(end):
     yield start
 ```
 
+One gotcha with custom generators is that when you get the next value, that value is "taken out" of the generator. So after one loop through the generator, it will be empty. Keep this in mind for logic that needs to loop over a generator multiple times.
+
+Consider this example:
+
+```python
+def custom_generator():
+  yield "a"
+  yield "b"
+  yield "c"
+
+gen = custom_generator()
+
+# First loop
+for letter in gen:
+  print(letter)
+# Prints the following:
+# a
+# b
+# c
+
+
+# Secondloop
+for letter in gen:
+  print(letter)
+# Prints nothing
+```
+
+Two ideas on how to handle this:
+1. Copy the generator into a list. This is not very memory efficient, because it creates a list with all the values, but now you will not lose values as your iterate.
+2. Write a generator that loops through values and then yields them again, so that the next loop can use the generator again.
+
 ## Type Hints
 
 Python does not enforce simple types on its own, but we can add "type hints" for documentation.
