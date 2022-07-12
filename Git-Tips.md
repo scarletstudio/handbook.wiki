@@ -1,4 +1,4 @@
-# Git Tips
+# Common Scenarios
 
 ## Merge latest code from main branch
 
