@@ -74,8 +74,8 @@ Specify a key that is unique for each element.
 const fruits = ['apple', 'banana', 'coconut']
 return (
   <ul>
-  {fruits.map((fruit, index) => (
-    <li key={index}>{fruit}</li>
+  {fruits.map((fruit) => (
+    <li key={fruit}>{fruit}</li>
   ))}
   </ul>
 )
